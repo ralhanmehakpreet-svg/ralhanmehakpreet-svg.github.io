@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehakpreet Kaur - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark-bg: #0f0f1e;
+            --light-bg: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: #16213e;
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin-top: 60px;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 50%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+            opacity: 0.1;
+            top: -150px;
+            right: -150px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+            opacity: 0.1;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .typing-container {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            margin: 1.5rem 0;
+            min-height: 60px;
+        }
+
+        .typing {
+            display: inline;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { border-right: 3px solid var(--accent-color); }
+            50%, 100% { border-right: 3px solid transparent; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(240, 147, 251, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.5), rgba(118, 75, 162, 0.1));
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .highlight {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .highlight:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .highlight h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 50px rgba(240, 147, 251, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .skill-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            animation: fillBar 1s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--accent-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transition: var(--transition);
+        }
+
+        .tag:hover {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: var(--accent-color);
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 3rem;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .education-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            background: var(--accent-color);
+            border: 3px solid var(--dark-bg);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .education-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.2);
+            transform: translateX(10px);
+        }
+
+        .education-item:hover::before {
+            background: var(--primary-color);
+            box-shadow: 0 0 15px rgba(240, 147, 251, 0.5);
+        }
+
+        .education-degree {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-institution {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-details {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .education-stat {
+            display: inline-block;
+            margin-right: 2rem;
+            margin-top: 1rem;
+        }
+
+        .education-stat span {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Competencies Section */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .competency-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(240, 147, 251, 0.2);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .competency-card:hover {
+            border-color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            transform: translateY(-15px);
+        }
+
+        .competency-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .competency-card:hover .competency-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .competency-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .competency-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light-bg);
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            transition: var(--transition);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                padding: 0.5rem;
+            }
+
+            .hero {
+                margin-top: 80px;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                padding: 2rem 1.5rem;
+            }
+
+            .education-timeline {
+                padding-left: 1.5rem;
+            }
+
+            .education-item::before {
+                left: -21px;
+                width: 12px;
+                height: 12px;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .competencies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                margin-top: 100px;
+                padding: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-name {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .education-stat {
+                display: block;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Mehakpreet Kaur</h1>
+            <div class="typing-container">
+                <span id="typed-text"></span><span class="typing"></span>
+            </div>
+            <p class="hero-subtitle">
+                Passionate fresher with strong foundation in programming and problem-solving. 
+                Ready to leverage C, C++, and AI knowledge to contribute to innovative tech solutions.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+                    Explore My Work
+                </button>
+                <button class="btn btn-secondary" onclick="alert('Email: your.email@example.com')">
+                    Get In Touch
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm a motivated B.Tech fresher from CGC University with a strong passion for technology and innovation. 
+                        My journey into tech has been driven by curiosity and a commitment to continuous learning.
+                    </p>
+                    <p>
+                        With a solid foundation in programming fundamentals and emerging technologies, I'm eager to take on 
+                        challenging projects and grow as a developer. I believe in writing clean, efficient code and staying updated 
+                        with industry trends.
+                    </p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <h4>🎓 Education</h4>
+                        <p>B.Tech from CGC University with focus on core fundamentals</p>
+                    </div>
+                    <div class="highlight">
+                        <h4>💻 Tech Stack</h4>
+                        <p>C, C++, AI/ML basics, Problem Solving</p>
+                    </div>
+                    <div class="highlight">
+                        <h4>🚀 Approach</h4>
+                        <p>Clean code, efficient solutions, continuous learning</p>
+                    </div>
+                    <div class="highlight">
+                        <h4>🤝 Mindset</h4>
+                        <p>Collaborative, adaptable, and driven by growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Professional Skills</h2>
+        <div class="skills-grid">
+            <!-- Programming Languages -->
+            <div class="skill-category">
+                <h3>💻 Programming Languages</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>C Programming</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 88%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Good understanding of programming fundamentals and problem-solving</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>C++ & OOP</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 80%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Object-oriented programming and data structures</p>
+                </div>
+                <div class="tags">
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                    <span class="tag">Problem Solving</span>
+                </div>
+            </div>
+
+            <!-- AI & Productivity Tools -->
+            <div class="skill-category">
+                <h3>🤖 AI & Modern Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>AI Tools</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Comfortable using AI to improve productivity, research, writing, and learning</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Research & Learning</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 90%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Quick learner, adaptable to new technologies</p>
+                </div>
+                <div class="tags">
+                    <span class="tag">ChatGPT</span>
+                    <span class="tag">Productivity</span>
+                    <span class="tag">Innovation</span>
+                </div>
+            </div>
+
+            <!-- Writing & Communication -->
+            <div class="skill-category">
+                <h3>✍️ Writing & Communication</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Technical Writing</span>
+                        <span>87%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 87%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Clear, well-structured, and engaging content creation</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Communication</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Clear expression of technical and non-technical ideas</p>
+                </div>
+                <div class="tags">
+                    <span class="tag">Content Writing</span>
+                    <span class="tag">Documentation</span>
+                    <span class="tag">Presentation</span>
+                </div>
+            </div>
+
+            <!-- Mathematics & Analysis -->
+            <div class="skill-category">
+                <h3>📊 Mathematics & Analysis</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Mathematics</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Strong numerical, logical, and problem-solving skills</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Matrices & Operations</span>
+                        <span>82%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 82%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Matrix operations and applications in mathematics</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Statistics</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 80%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Data analysis, probability, and statistical concepts</p>
+                </div>
+                <div class="tags">
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">Probability</span>
+                    <span class="tag">Logic</span>
+                </div>
+            </div>
+
+            <!-- Science & Analytical -->
+            <div class="skill-category">
+                <h3>🧪 Science & Analytical Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Chemistry</span>
+                        <span>84%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 84%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Strong understanding of basic chemistry concepts and analytical thinking</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Analytical Thinking</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 92%"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Logical problem-solving with meticulous attention to detail</p>
+                </div>
+                <div class="tags">
+                    <span class="tag">Critical Thinking</span>
+                    <span class="tag">Analysis</span>
+                    <span class="tag">Attention to Detail</span>
+                </div>
+            </div>
+
+            <!-- Soft Skills & Professional -->
+            <div class="skill-category">
+                <h3>🌟 Professional & Soft Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Problem Solving</span>
+                        <span>94%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 94%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Teamwork & Collaboration</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 88%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Time Management</span>
+                        <span>86%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 86%"></div>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag">Quick Learning</span>
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Proactive</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies Section -->
+    <section id="competencies">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="competencies-grid">
+            <div class="competency-card">
+                <div class="competency-icon">🧠</div>
+                <h3>Analytical Thinking</h3>
+                <p>Logical problem-solving with meticulous attention to detail and structured approach</p>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">⚡</div>
+                <h3>Adaptability</h3>
+                <p>Quick learner ready to master new technologies and adapt to changing environments</p>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">💬</div>
+                <h3>Communication</h3>
+                <p>Clear expression of complex technical and non-technical ideas to diverse audiences</p>
+            </div>
+            <div class="competency-card">
+                <div class="competency-icon">🤝</div>
+                <h3>Collaboration</h3>
+                <p>Team player with positive attitude and proactive approach to collective success</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-timeline">
+            <div class="education-item fade-in">
+                <div class="education-degree">Bachelor of Technology (B.Tech)</div>
+                <div class="education-institution">CGC University</div>
+                <div class="education-details">
+                    <p>
+                        Comprehensive engineering education with strong focus on computer science fundamentals, 
+                        programming languages, and emerging technologies including AI and Machine Learning.
+                    </p>
+                    <div class="education-stat">
+                        <span>Expected Graduation:</span> [Year]
+                    </div>
+                    <div class="education-stat">
+                        <span>CGPA:</span> [Your CGPA]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="social-links">
+            <a href="mailto:your.email@example.com" title="Email">📧</a>
+            <a href="https://linkedin.com" target="_blank" title="LinkedIn">💼</a>
+            <a href="https://github.com" target="_blank" title="GitHub">💻</a>
+        </div>
+        <p>&copy; 2024 Mehakpreet Kaur. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Crafted with passion and code ✨</p>
+    </footer>
+
+    <script>
+        // Animated Typing Effect
+        const typingTexts = [
+            'Full-Stack Problem Solver 💻',
+            'C & C++ Developer 🚀',
+            'AI Enthusiast 🤖',
+            'Tech Explorer 🔍',
+            'Passionate Learner 📚'
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeText() {
+            const currentText = typingTexts[textIndex];
+            const typedElement = document.getElementById('typed-text');
+
+            if (!isDeleting) {
+                typedElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(typeText, 2000);
+                    return;
+                }
+            } else {
+                typedElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typingTexts.length;
+                    setTimeout(typeText, 500);
+                    return;
+                }
+            }
+
+            setTimeout(typeText, isDeleting ? 50 : 100);
+        }
+
+        typeText();
+
+        // Smooth Scroll Behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Nav Link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const scrollPos = window.scrollY;
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`nav a[href="#${section.id}"]`);
+                    if (activeLink) {
+                        activeLink.style.color = 'var(--accent-color)';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
